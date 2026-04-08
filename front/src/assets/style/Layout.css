@@ -11,10 +11,7 @@
 
 /* LOGO */
 
-
-
 /* SEARCH */
-
 .header-search {
   display: flex;
   justify-content: center;
@@ -26,20 +23,18 @@
 .header-search select {
   height: 2rem;
   border-radius: 5px;
-  padding: 0 10px;
   font-size: 14px;
-  outline: none;
   background-color: #3a3a3a;
   color: white;
+  border: 1px solid #555;
 }
 
-.header-search input[type="text"] {
+.header-search-title {
   width: 50%;
 }
-.header-search select {
-  width: 19%;
-}
-.header-search input[type="date"] {
+
+.header-search-select,
+.header-search-date {
   width: 19%;
 }
 
@@ -57,40 +52,27 @@
   color: #ff0033;
 }
 
-/* NAVLINK */
+/* NAVLINK BTN */
 
 .nav-btn {
   display: flex;
-  align-items: center;
   gap: 1.5rem;
-  padding: 0.5rem;
-  border-radius: 8px;
-}
-
-.nav-btn a,
-.nav-btn a:visited {
-  color: #fff;
   text-decoration: none;
 }
 
-.nav-btn .btn-1,
-.nav-btn .btn-2 {
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+.btn-accueil,  
+.btn-add {
+  color: white;
+  background-color: #3a3a3a;
+  padding: 0.45rem;
+  border-radius: 8px;
+  border: 1px solid #555;
 }
 
-.nav-btn .btn-1:hover,
-.nav-btn .btn-2:hover {
-  background-color: #555;
+.nav-btn .btn-accueil:hover,
+.nav-btn .btn-add:hover {
+  background-color: #ff0033;
 }
-
-
-
-/* menu burger */
-.nav-bar {
-  display: none;
-}
-
 
 /************************ FOOTER *************************/
 
@@ -103,8 +85,7 @@ footer {
 
 /* Logo */
 .logo-footer {
-  height: 35px;
-  width: auto;
+  height: 30px;
 }
 
 @media (max-width: 1000px) {
@@ -120,9 +101,9 @@ footer {
     gap: 8px;
   }
 
-  .header-search input[type="text"],
-  .header-search select,
-  .header-search input[type="date"] {
+  .header-search-title,
+  .header-search-select,
+  .header-search-date {
     width: 100%;
   }
 

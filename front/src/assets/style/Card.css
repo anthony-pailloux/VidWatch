@@ -1,12 +1,15 @@
 /* Styles des cartes — la grille des colonnes est dans Home.css (.listCards) */
 .video-card {
   color: white;
-  
 }
 
 .video-card-player {
   border-radius: 25px;
   width: 88%;
+}
+
+.video-card-description {
+    color: #aaa;
 }
 
 @media (max-width: 1000px) {

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logoDark from "../../assets/images/logos/logo-dark.svg"
+import logoDark from "../../assets/images/logos/logo-dark.svg";
 
 function Header({ filters, setFilters }) {
   return (
@@ -13,17 +13,25 @@ function Header({ filters, setFilters }) {
       <div className="header-search">
         <input
           type="text"
+          className="header-search-title"
           placeholder="Titre"
           value={filters.title}
           onChange={(event) =>
-            setFilters((previousFilters) => ({ ...previousFilters, title: event.target.value }))
+            setFilters((previousFilters) => ({
+              ...previousFilters,
+              title: event.target.value,
+            }))
           }
         />
 
         <select
+          className="header-search-select"
           value={filters.theme}
           onChange={(event) =>
-            setFilters((previousFilters) => ({ ...previousFilters, theme: event.target.value }))
+            setFilters((previousFilters) => ({
+              ...previousFilters,
+              theme: event.target.value,
+            }))
           }
         >
           <option value="">Thèmes</option>
@@ -35,9 +43,13 @@ function Header({ filters, setFilters }) {
         </select>
 
         <select
+          className="header-search-select"
           value={filters.note}
           onChange={(event) =>
-            setFilters((previousFilters) => ({ ...previousFilters, note: event.target.value }))
+            setFilters((previousFilters) => ({
+              ...previousFilters,
+              note: event.target.value,
+            }))
           }
         >
           <option value="">Note</option>
@@ -48,13 +60,15 @@ function Header({ filters, setFilters }) {
           <option value="5">⭐ 5</option>
         </select>
 
-        <input
+        {/* recherche par date */}
+        {/* <input
           type="date"
+          className="header-search-date"
           value={filters.date}
           onChange={(event) =>
             setFilters((previousFilters) => ({ ...previousFilters, date: event.target.value }))
           }
-        />
+        /> */}
 
         <button
           className="reset-btn"
@@ -68,10 +82,10 @@ function Header({ filters, setFilters }) {
 
       {/* Navigation */}
       <nav className="nav-btn">
-        <Link to="/" className="btn-1">
+        <Link to="/" className="btn-accueil">
           Accueil{" "}
         </Link>
-        <Link to="/upload" className="btn-2">
+        <Link to="/upload" className="btn-add">
           Ajouter une vidéo{" "}
         </Link>
       </nav>
