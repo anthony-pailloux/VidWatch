@@ -7,9 +7,6 @@ import "../../assets/style/Layout.css";
 function MainLayout() {
   const [filters, setFilters] = useState({
     title: "",
-    theme: "",
-    note: "",
-    date: "",
   });
 
   return (

@@ -54,8 +54,21 @@ export async function listVideosController(req, res) {
       `;
       params.push(Number(note));
     }
+    const sort = req.query.sort === "rating" ? "rating" : "recent";
 
-    sql += " ORDER BY video.created_at DESC";
+    if (sort === "rating") {
+      sql += `
+    ORDER BY
+      (
+        SELECT AVG(note_row.notation)
+        FROM notations AS note_row
+        WHERE note_row.video_id = video.id
+      ) DESC,
+      video.created_at DESC
+  `;
+    } else {
+      sql += " ORDER BY video.created_at DESC";
+    }
 
     const [rows] = await pool.execute(sql, params);
     return res.status(200).json({ videos: rows });

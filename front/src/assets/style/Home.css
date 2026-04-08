@@ -2,9 +2,27 @@
   padding: 3rem;
 }
 
-.listCards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.title-container {
+  color: white;
+  margin-top: 3rem;
+  margin-left: 2rem;
+  border-bottom: 1px solid #ff0033;
+  width: 15%;
+}
+
+.title-container2 {
+  color: white;
+  margin-top: 3rem;
+  margin-left: 2rem;
+  border-bottom: 1px solid #ff0033;
+  width: 15%;
+}
+
+.list-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 @media (max-width: 1000px) {
@@ -12,8 +30,7 @@
     padding: 12px;
   }
 
-  .listCards {
-    grid-template-columns: 1fr;
+  .list-cards {
     gap: 12px;
   }
 }
