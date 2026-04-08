@@ -1,0 +1,51 @@
+.stream-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stream-title {
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.stream-video {
+  width: 100%;
+  max-height: 70vh;
+  background: #000;
+}
+
+.stream-theme {
+  font-weight: 600;
+}
+
+.stream-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stream-description {
+  line-height: 1.5;
+}
+
+.stream-rating {
+  color: #374151;
+}
+
+@media (max-width: 900px) {
+  .stream-page {
+    padding: 12px;
+    border-radius: 0;
+  }
+
+  .stream-title {
+    font-size: 1.5rem;
+  }
+}

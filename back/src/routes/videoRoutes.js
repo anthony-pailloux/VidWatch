@@ -1,0 +1,27 @@
+import { Router } from "express";
+import { testController, uploadVideoController } from "../controllers/UploadVideoController.js";
+import { listVideosController } from "../controllers/ListVideosController.js";
+import { OneVideoController} from "../controllers/OneVideoController.js";
+import { streamVideoController } from "../controllers/StreamVideoController.js";
+import { validateCreateVideoMiddleware } from "../middlewares/Validation/validateVideoMiddleware.js";
+
+import upload from "../middlewares/uploadVideoMiddleware.js";
+
+const router = Router();
+
+// route de test
+router.get("/test", testController);
+
+// READ : liste des vidéos
+router.get("/", listVideosController);
+
+// STREAM 
+router.get("/:id/stream", streamVideoController);
+
+// READ : une seule vidéo
+router.get("/:id", OneVideoController);
+
+// CREATE : upload vidéo
+router.post("/", upload.single("video"), validateCreateVideoMiddleware, uploadVideoController);
+
+export default router;
