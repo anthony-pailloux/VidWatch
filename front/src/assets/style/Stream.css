@@ -1,51 +1,96 @@
-.stream-page {
+/* Fiche vidéo — alignée sur Home / Upload (fond #101010, accent #ff0033) */
+
+.video-sheet-toolbar {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px;
+  margin-bottom: 1.25rem;
+}
+
+.video-sheet-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.video-sheet-back:hover {
+  color: #ff0033;
+}
+
+.video-sheet-player-wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 1.75rem;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 0, 51, 0.35);
+  background: #000000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.video-sheet-video {
+  width: 100%;
+  display: block;
+  max-height: min(70vh, 720px);
+  vertical-align: middle;
+}
+
+/* Réutilise la typo des titres Home */
+.video-sheet .home-section-title {
+  margin-left: 0;
+  margin-bottom: 1rem;
+  max-width: 100%;
+}
+
+.video-sheet-info {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
-.stream-title {
-  font-size: 2rem;
-  color: var(--color-primary);
+.video-sheet-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.stream-video {
-  width: 100%;
-  max-height: 70vh;
-  background: #000;
-}
-
-.stream-theme {
+.video-sheet-theme {
+  font-size: 0.875rem;
+  color: #ff0033;
   font-weight: 600;
 }
 
-.stream-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.video-sheet-rating {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.stream-description {
-  line-height: 1.5;
+.video-sheet-rating-muted {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
 }
 
-.stream-rating {
-  color: #374151;
+.video-sheet-description {
+  color: #aaa;
+  line-height: 1.65;
+  max-width: 720px;
+  font-size: 1rem;
+  margin-bottom: 2rem;
 }
 
-@media (max-width: 900px) {
-  .stream-page {
-    padding: 12px;
-    border-radius: 0;
-  }
+.video-sheet-loading {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 3rem 1rem;
+  font-size: 1rem;
+}
 
-  .stream-title {
-    font-size: 1.5rem;
+@media (max-width: 999px) {
+  .video-sheet-player-wrap {
+    border-radius: 16px;
   }
 }

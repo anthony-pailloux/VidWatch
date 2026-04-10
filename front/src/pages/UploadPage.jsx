@@ -1,14 +1,18 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { getThemes } from "../services/ApiThemes";
 import { API_ROOT } from "../config/constants";
 import "../assets/style/UploadPage.css";
+import logoDark from "../assets/images/logos/logo-dark.svg";
 
 function UploadPage() {
   const [message, setMessage] = useState("");
   const [themes, setThemes] = useState([]);
 
   useEffect(() => {
-    getThemes().then(setThemes).catch(() => setThemes([]));
+    getThemes()
+      .then(setThemes)
+      .catch(() => setThemes([]));
   }, []);
 
   async function handleSubmit(e) {
@@ -24,7 +28,7 @@ function UploadPage() {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage("VidÈo uploadÈe avec succËs");
+        setMessage("Vid√©o upload√©e avec succ√®s");
         e.target.reset();
       } else {
         setMessage(data.error || "Erreur upload");
@@ -35,44 +39,98 @@ function UploadPage() {
   }
 
   return (
-    <div className="page">
-      <div className="upload-section">
-        <h2 className="upload-title-page">Ajouter votre vidÈo</h2>
-        <p>
-          Formats : mp4, webm, mov ó taille max 200 Mo (voir aussi les rËgles du formulaire).
-        </p>
+    <section className="upload-page-root">
+      <div className="upload-page-shell">
+        <div className="upload-modal-backdrop" aria-hidden="true" />
+        <div
+          className="upload-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="upload-modal-heading"
+        >
+          <div className="upload-page-content">
+              <div className="upload-modal-back">
+                <Link to="/" className="upload-modal-back-link">
+                  ‚Üê Retour √† l&apos;accueil
+                </Link>
+              </div>
+              <div className="upload-title-row">
+                <h2 className="upload-heading" id="upload-modal-heading">
+                  <span>Ajouter votre vid√©o sur</span>
+                  <img
+                    src={logoDark}
+                    alt="VidWatch"
+                    className="upload-heading-logo"
+                  />
+                </h2>
+              </div>
+              <p className="upload-hint">
+                Formats accept√©s: mp4, webm, mov, max 1gb.
+              </p>
 
-        <form onSubmit={handleSubmit} className="upload-form">
-          <div className="intem-form">
-            <label htmlFor="video">VidÈo</label>
-            <input type="file" name="video" accept="video/*" required className="upload-file" id="video" />
+              <form onSubmit={handleSubmit} className="upload-form">
+                <div className="upload-field">
+                  <label htmlFor="video">Vid√©o : *</label>
+                  <input
+                    type="file"
+                    name="video"
+                    accept="video/*"
+                    required
+                    className="upload-form-file"
+                    id="video"
+                  />
+                </div>
+
+                <div className="upload-field">
+                  <label htmlFor="title">Titre : *</label>
+                  <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    placeholder="Titre"
+                    required
+                    className="upload-form-input"
+                  />
+                </div>
+
+                <div className="upload-field">
+                  <label htmlFor="theme_id">Th√®mes : *</label>
+                  <select
+                    name="theme_id"
+                    id="theme_id"
+                    required
+                    className="upload-form-select"
+                    defaultValue=""
+                  >
+                    <option value="">Choisir un th√®me : *</option>
+                    {themes.map((themeItem) => (
+                      <option key={themeItem.id} value={themeItem.id}>
+                        {themeItem.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="upload-field">
+                  <label htmlFor="description">Description : *</label>
+                  <textarea
+                    name="description"
+                    id="description"
+                    placeholder="Description"
+                    className="upload-form-textarea"
+                  />
+                </div>
+                <div className="upload-form-actions">
+                  <button type="submit" className="upload-form-submit">
+                    AJOUTER
+                  </button>
+                </div>
+                {message && <p>{message}</p>}
+              </form>
           </div>
-
-          <div className="intem-form">
-            <label htmlFor="title">Titre</label>
-            <input type="text" name="title" id="title" placeholder="Titre" required className="upload-input" />
-          </div>
-
-          <div className="intem-form">
-            <label htmlFor="theme_id">ThËme</label>
-            <select name="theme_id" id="theme_id" required className="upload-select" defaultValue="">
-              <option value="">Choisir un thËme</option>
-              {themes.map((themeItem) => (
-                <option key={themeItem.id} value={themeItem.id}>{themeItem.name}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="intem-form">
-            <label htmlFor="description">Description</label>
-            <textarea name="description" id="description" placeholder="Description" className="upload-textarea" />
-          </div>
-
-          <button type="submit" className="btn-upload">Ajouter</button>
-          {message && <p>{message}</p>}
-        </form>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

@@ -37,7 +37,7 @@ function CommentForm({ videoId, onCommentAdded }) {
   }
 
   return (
-    <div className="comment-form-wrap section-form-comments">
+    <div className="comment-form-wrap">
       <h2 className="comment-form-title">Ajouter un commentaire</h2>
       <form onSubmit={handleSubmit} className="comment-form">
         <textarea
@@ -56,8 +56,8 @@ function CommentForm({ videoId, onCommentAdded }) {
                 type="button"
                 className={
                   star <= rating
-                    ? "comment-star comment-star--on"
-                    : "comment-star comment-star--off"
+                    ? "comment-star comment-star-on"
+                    : "comment-star comment-star-off"
                 }
                 onClick={() => setRating(star)}
                 aria-label={`${star} sur 5`}

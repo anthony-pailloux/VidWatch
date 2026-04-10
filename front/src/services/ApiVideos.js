@@ -4,9 +4,6 @@ export async function getVideosList(filters = {}) {
   const params = new URLSearchParams();
 
   if (filters.title) params.set("title", filters.title);
-  if (filters.theme) params.set("theme", filters.theme);
-  if (filters.note) params.set("note", filters.note);
-  if (filters.date) params.set("date", filters.date);
   if (filters.sort) params.set("sort", filters.sort);
   if (filters.limit != null && filters.limit !== "") {
     params.set("limit", String(filters.limit));

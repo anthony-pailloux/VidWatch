@@ -2,35 +2,109 @@
   padding: 3rem;
 }
 
-.title-container {
+.home-section-title {
   color: white;
-  margin-top: 3rem;
   margin-left: 2rem;
   border-bottom: 1px solid #ff0033;
-  width: 15%;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  box-sizing: border-box;
+  white-space: nowrap;
+  /* rétrécit sur une seule ligne plutôt que de passer à la ligne */
+  font-size: clamp(0.55rem, 0.35rem + 1.2vw, 1.35rem);
+  font-size: clamp(0.55rem, 0.35rem + 2.25cqi, 1.35rem);
+  line-height: 1.25;
 }
 
-.title-container2 {
-  color: white;
+.home-section-title-secondary {
   margin-top: 3rem;
-  margin-left: 2rem;
-  border-bottom: 1px solid #ff0033;
-  width: 15%;
+}
+
+.home-page-error {
+  color: #ff0033;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.home-with-sidebar {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+/* Bandeau noir derrière toute la colonne gauche (hauteur = section) : le body #101010 ne se voit plus sous les liens */
+.home-with-sidebar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background-color: #000000;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-with-sidebar-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  /* taille de police des titres en fonction de la largeur utile (pas du viewport entier) */
+  container-type: inline-size;
+  container-name: home-main;
+  /* trait horizontal sous la navbar : sur .layout-header::after (sticky) */
+  border-left: 1px solid #ff0033;
 }
 
 .list-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
   gap: 0.5rem;
+  grid-template-columns: 1fr;
 }
 
-@media (max-width: 1000px) {
+/* 1000–1649px : 2 colonnes → 4 cartes = 2×2 */
+@media (min-width: 1000px) {
+  .list-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ≥1650px : 3 colonnes → 6 cartes = 3×2 */
+@media (min-width: 1650px) {
+  .list-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sidebar masquée : pas de bandeau ni de trait rouge à gauche du contenu */
+@media (max-width: 1149px) {
+  .home-with-sidebar::before {
+    display: none;
+  }
+
+  .home-with-sidebar-main {
+    border-left: none;
+  }
+}
+
+@media (max-width: 999px) {
   .home-page {
     padding: 12px;
   }
 
+  .home-section-title,
+  .home-section-title-secondary {
+    margin-left: 12px;
+    max-width: calc(100% - 12px);
+  }
+
   .list-cards {
-    gap: 12px;
+    gap: 1rem;
   }
 }

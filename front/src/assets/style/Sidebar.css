@@ -1,0 +1,43 @@
+@media (max-width: 1149px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.sidebar {
+  background-color: black;
+  width: var(--sidebar-width);
+  position: sticky;
+  /* Même niveau que le bas du header — sinon liens sous la navbar (z-index 100) */
+  top: var(--header-sticky-offset);
+  align-self: flex-start;
+  z-index: 1;
+}
+
+/* Masque la couture grise sous le header — reste STRICTEMENT dans la sidebar (pas de right négatif) sinon ça recouvre le coin des bords rouges */
+.sidebar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 12px;
+  background-color: #000000;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sidebar-nav {
+  position: relative;
+  z-index: 2;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  color: white;
+  margin: 25px;
+}
+
+.sidebar-nav-item:hover {
+  color: #ff0033;
+}

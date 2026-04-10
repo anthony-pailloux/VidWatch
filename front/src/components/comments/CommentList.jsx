@@ -53,7 +53,11 @@ function CommentList({ videoId }) {
     );
   }
 
-  if (loading) return <div>Chargement des commentaires...</div>;
+  if (loading) {
+    return (
+      <div className="comments-loading">Chargement des commentaires…</div>
+    );
+  }
   if (error) return <div className="comments-error">{error}</div>;
 
   return (

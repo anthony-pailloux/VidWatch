@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 function Footer() {
   return (
-    <footer>
+    <footer className="layout-footer">
       <Link to="/">
-        <img src={logoDark} alt="VidWatch"  className="logo-footer"/>
+        <img src={logoDark} alt="VidWatch" className="layout-footer-logo" />
       </Link>
       <p>&copy; 2025 - by AnthonyDev</p>
     </footer>

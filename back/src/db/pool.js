@@ -14,6 +14,7 @@ export const pool = mysql.createPool({
   password: env.db.password,
   database: env.db.database,
   port: env.db.port,
+  charset: "utf8mb4",
   waitForConnections: true,
   connectionLimit: 10,
 });

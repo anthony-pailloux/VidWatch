@@ -43,7 +43,7 @@ function CommentItem({ comment, onCommentUpdated, onCommentDeleted }) {
             onChange={(event) => setEditContent(event.target.value)}
             className="comment-edit-textarea"
           />
-          <button onClick={handleUpdate} className="comment-action-button comment-action-button--spaced">
+          <button onClick={handleUpdate} className="comment-action-button comment-action-button-spaced">
             Enregistrer
           </button>
           <button onClick={() => setIsEditing(false)} className="comment-action-button">Annuler</button>

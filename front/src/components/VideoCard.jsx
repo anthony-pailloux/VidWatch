@@ -12,11 +12,6 @@ function VideoCard({ videoItem }) {
           className="video-card-player"
         />
         <p className="video-card-theme">{videoItem.theme || "-"}</p>
-        {videoItem.avg_note != null && (
-          <p className="video-card-rating">
-            Note : {Number(videoItem.avg_note).toFixed(1)} ⭐
-          </p>
-        )}
         <p className="video-card-description">{videoItem.description}</p>
       </article>
     </Link>

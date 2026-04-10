@@ -4,14 +4,22 @@
 }
 
 .video-card-link {
+  box-sizing: border-box;
   color: white;
-  width: 25%;
+  min-width: 0;
+}
+
+/* Desktop : largeur gérée par la grille .list-cards (3 colonnes) */
+@media (min-width: 1000px) {
+  .video-card-link {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .video-card:hover {
   background-color: #555;
   border-radius: 25px;
-  width: 100%;
 }
 
 .video-card-player {
@@ -21,14 +29,20 @@
   border-radius: 25px;
 }
 
+.video-card-theme {
+  font-size: 0.875rem;
+  color: #ff0033;
+  font-weight: 600;
+}
+
 .video-card-description {
   color: #aaa;
 }
 
-@media (max-width: 1000px) {
-  .video-card {
+@media (max-width: 999px) {
+  .video-card-link {
     width: 100%;
-    max-width: 360px;
+    max-width: 100%;
   }
 
   .video-card-player {

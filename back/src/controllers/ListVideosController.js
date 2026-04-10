@@ -2,7 +2,7 @@ import { pool } from "../db/pool.js";
 
 export async function listVideosController(req, res) {
   try {
-    const { title, theme, note, date } = req.query;
+    const { title } = req.query;
 
     let sql = `
       SELECT
@@ -31,29 +31,7 @@ export async function listVideosController(req, res) {
       sql += " AND video.title LIKE ?";
       params.push(`%${title}%`);
     }
-    if (date) {
-      sql += " AND DATE(video.created_at) = ?";
-      params.push(date);
-    }
-    if (theme) {
-      sql += `
-        AND EXISTS (
-          SELECT 1 FROM themes AS theme_row
-          WHERE theme_row.id = video.theme_id AND theme_row.name = ?
-        )
-      `;
-      params.push(theme);
-    }
-    if (note) {
-      sql += `
-        AND (
-          SELECT AVG(note_row.notation)
-          FROM notations AS note_row
-          WHERE note_row.video_id = video.id
-        ) >= ?
-      `;
-      params.push(Number(note));
-    }
+
     const sort = req.query.sort === "rating" ? "rating" : "recent";
 
     if (sort === "rating") {
