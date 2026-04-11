@@ -13,7 +13,6 @@
 @media (min-width: 1000px) {
   .video-card-link {
     width: 100%;
-    min-width: 0;
   }
 }
 

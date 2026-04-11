@@ -77,13 +77,6 @@
   margin-bottom: 2rem;
 }
 
-.video-sheet-loading {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.55);
-  padding: 3rem 1rem;
-  font-size: 1rem;
-}
-
 @media (max-width: 999px) {
   .video-sheet-player-wrap {
     border-radius: 16px;

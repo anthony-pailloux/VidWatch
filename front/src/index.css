@@ -1,5 +1,4 @@
 :root {
-  --color-primary: #ff0033;
   /* Aligné avec .sidebar — pour le trait au-dessus du footer (colonne droite seulement) */
   --sidebar-width: 10%;
   /* Hauteur approx. du header sticky : la sidebar doit coller en dessous, pas sous la barre */
@@ -16,10 +15,9 @@
 body {
   background-color: #101010;
   font-family:
+    "Orbitron",
     ui-sans-serif,
     system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
     sans-serif;
+  letter-spacing: 0.04em;
 }

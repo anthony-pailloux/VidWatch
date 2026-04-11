@@ -1,14 +1,23 @@
 import CommentForm from "./CommentForm";
 
-function CommentList() {
+function CommentList(props) {
+  const videoId = props.videoId;
+
   return (
-    <div className="comments-section">
+    <section
+      className="comments-section"
+      aria-label={
+        videoId != null && videoId !== ""
+          ? "Commentaires pour la vidéo " + String(videoId)
+          : "Commentaires"
+      }
+    >
       <h2 className="comments-title">Commentaires (0)</h2>
 
-      <CommentForm />
+      <CommentForm videoId={videoId} />
 
       <p className="comments-empty">Aucun commentaire.</p>
-    </div>
+    </section>
   );
 }
 

@@ -2,7 +2,7 @@
 import logoDark from "../../assets/images/logos/logo-dark.svg";
 import iconPlusRed from "../../assets/images/icons/icon-plus-red.svg";
 
-function Header({ filters, setFilters }) {
+function Header() {
   return (
     <header className="layout-header">
       <Link to="/">
@@ -14,13 +14,10 @@ function Header({ filters, setFilters }) {
           type="text"
           className="layout-header-search-input"
           placeholder="Rechercher par titre…"
-          value={filters.title}
-          onChange={(event) =>
-            setFilters((previousFilters) => ({
-              ...previousFilters,
-              title: event.target.value,
-            }))
-          }
+          readOnly
+          disabled
+          value=""
+          aria-disabled="true"
         />
       </div>
 

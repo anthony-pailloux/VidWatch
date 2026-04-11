@@ -1,7 +1,5 @@
 import "../../assets/styles/TagFilter.css";
 
-const THEMES = ["Action", "Comédie", "Documentaire", "Fantasy", "Nature"];
-
 function TagFilter() {
   return (
     <section className="tag-filter" aria-label="Filtrer par thème">
@@ -9,15 +7,11 @@ function TagFilter() {
         <button
           type="button"
           className="tag-filter-btn tag-filter-btn-active"
+          disabled
+          aria-disabled="true"
         >
           Tous
         </button>
-
-        {THEMES.map((theme) => (
-          <button key={theme} type="button" className="tag-filter-btn">
-            {theme}
-          </button>
-        ))}
       </div>
     </section>
   );

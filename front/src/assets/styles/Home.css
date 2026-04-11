@@ -9,20 +9,12 @@
   max-width: calc(100% - 2rem);
   box-sizing: border-box;
   white-space: nowrap;
-  /* rétrécit sur une seule ligne plutôt que de passer à la ligne */
-  font-size: clamp(0.55rem, 0.35rem + 1.2vw, 1.35rem);
   font-size: clamp(0.55rem, 0.35rem + 2.25cqi, 1.35rem);
   line-height: 1.25;
 }
 
 .home-section-title-secondary {
   margin-top: 3rem;
-}
-
-.home-page-error {
-  color: #ff0033;
-  margin-bottom: 0.75rem;
-  text-align: center;
 }
 
 .home-with-sidebar {
@@ -54,9 +46,7 @@
   min-width: 0;
   position: relative;
   z-index: 1;
-  /* taille de police des titres en fonction de la largeur utile (pas du viewport entier) */
   container-type: inline-size;
-  container-name: home-main;
   /* trait horizontal a droite de la navbar : sur .layout-header::after (sticky) */
   border-left: 1px solid #ff0033;
 }

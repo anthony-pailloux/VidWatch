@@ -7,7 +7,6 @@
 }
 
 .layout-main {
-  /* padding: 5%; */
   flex: 1;
 }
 
@@ -20,8 +19,12 @@
 
 /************************ HEADER *************************/
 
+/* Hauteur fixe : évite qu’un % sur la largeur fasse exploser le logo et pousse le lien Upload hors écran */
 .layout-header-logo {
-  width: 120%;
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  max-width: min(200px, 42vw);
 }
 
 .layout-header {
@@ -94,13 +97,16 @@
 
 .layout-header-nav {
   display: flex;
+  flex-shrink: 0;
 }
 
 .layout-header-upload-link {
   color: white;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
+  line-height: 1;
+  text-decoration: none;
 }
 
 .layout-header-upload-link:hover {
@@ -109,8 +115,9 @@
 
 .layout-header-upload-icon {
   display: block;
-  height: 1.1em;
+  height: 1em;
   width: auto;
+  flex-shrink: 0;
 }
 
 /************************ FOOTER *************************/

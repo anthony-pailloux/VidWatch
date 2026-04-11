@@ -4,9 +4,6 @@ import { Link } from "react-router-dom";
 function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Navigation compte et contenus">
-      {/* <header className="sidebar-header">
-        <h2 className="sidebar-title">SIDEBAR</h2>
-      </header> */}
       <nav className="sidebar-nav" aria-label="Raccourcis">
         <Link className="sidebar-nav-item" to="/">
           S&apos;inscrire
