@@ -1,8 +1,8 @@
 import { Route, Routes } from "react-router-dom";
-import MainLayout from "../components/Layout/MainLayout";
-import HomePage from "../pages/HomePage";
-import UploadPage from "../pages/UploadPage";
-import VideoPage from "../pages/VideoPage";
+import MainLayout from "../components/layout/MainLayout";
+import HomePage from "../pages/home/HomePage";
+import UploadPage from "../pages/upload/UploadPage";
+import VideoPage from "../pages/video/VideoPage";
 
 export default function AppRoutes() {
   return (
