@@ -1,12 +1,18 @@
-import express from 'express';
+import express from "express";
+import { pool } from "./db/pool.js";
 
-const APP = express();
-const PORT = 4000;
+const app = express();
+const port = 4000;
 
-APP.get("/api/health", (req, res) => {
-    res.json({ok : true});
+app.get("/api/health", (req, res) => {
+  res.json({ ok: true });
 });
 
-APP.listen(3000, () => {
-    console.log(`Le server est bien démarrer sur le port ${PORT}`);   
+const server = app.listen(port, () => {
+  console.log(`Serveur OK sur le port ${port}`);
+});
+
+server.on("error", (err) => {
+  console.error("Impossible de démarrer le serveur:", err.message);
+  process.exit(1);
 });
