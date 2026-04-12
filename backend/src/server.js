@@ -1,12 +1,8 @@
-import express from "express";
+import app from "./app.js";
 import { pool } from "./db/pool.js";
 
-const app = express();
-const port = 4000;
 
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true });
-});
+const port = 4000;
 
 const server = app.listen(port, () => {
   console.log(`Serveur OK sur le port ${port}`);
