@@ -8,6 +8,11 @@ alwaysApply: true
 ## Langue
 
 - Réponses en **français** pour l’utilisateur ; noms de variables/fonctions/classes en **anglais** dans le code.
+- Réponses de l’assistant : **concises** (éviter les pavés inutiles).
+
+## Backend MySQL (Node)
+
+- Requêtes via **`pool.execute()`** avec placeholders `?` ; éviter **`pool.query()`** pour les données variables (sécurité / cohérence).
 
 ## Authentification (à venir)
 

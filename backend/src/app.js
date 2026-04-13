@@ -1,10 +1,15 @@
 import express from "express";
-import healthRouter from "./routes/health.routes.js";
-import videoRouter from "./routes/videos.routes.js";
+import cors from "cors";
+import morgan from "morgan";
+import router from "./routes/index.js"
 
+// création de l'instance express
 const app = express();
 
-app.use("/api/health", healthRouter);
-app.use("/api/videos", videoRouter);
+app.use(cors());
+app.use(express.json());
+app.use(morgan("dev"));
+
+app.use("/api", router);
 
 export default app;

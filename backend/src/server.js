@@ -1,8 +1,5 @@
 import app from "./app.js";
-import { pool } from "./db/pool.js";
-
-
-const port = 4000;
+import { port } from "./config/env.js"
 
 const server = app.listen(port, () => {
   console.log(`Serveur OK sur le port ${port}`);
